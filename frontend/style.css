@@ -1,0 +1,645 @@
+
+/* =========================================
+   SOLDIER AI - FINAL MILITARY INTERFACE
+========================================= */
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #151B12;
+    --sidebar: #20291B;
+    --panel: #252F20;
+    --olive: #556B2F;
+    --army-green: #6B8E23;
+    --gold: #C5A34A;
+    --text: #E8E6D8;
+    --muted: #929B84;
+    --border: #3B4932;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 2. MAIN APPLICATION */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* 3. SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    background: var(--olive);
+    color: white;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo-section h2 {
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 2px;
+    font-size: 21px;
+}
+
+.logo-section p {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+/* 4. NEW CHAT BUTTON */
+
+.new-chat-btn {
+    padding: 13px;
+    background: var(--olive);
+    color: white;
+    border: 1px solid var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.new-chat-btn:hover {
+    background: var(--army-green);
+    transform: translateY(-2px);
+}
+
+/* 5. SIDEBAR MENU */
+
+.sidebar-menu {
+    margin-top: 40px;
+}
+
+.menu-heading {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.menu-item {
+    padding: 14px 12px;
+    color: var(--muted);
+    cursor: pointer;
+    margin-bottom: 8px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.menu-item span {
+    margin-right: 10px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #303C27;
+    color: var(--gold);
+    border-color: var(--border);
+}
+
+/* 6. SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.status-indicator {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--army-green);
+    margin-bottom: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #83B34B;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #83B34B;
+}
+
+.sidebar-bottom p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* 7. TOP NAVIGATION */
+
+.topbar {
+    height: 75px;
+    flex-shrink: 0;
+    padding: 0 35px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--background);
+}
+
+.topbar h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.topbar p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.top-status {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+/* 8. CHAT AREA */
+
+.chat-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px 35px;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: var(--olive);
+    border-radius: 10px;
+}
+
+/* 9. WELCOME SCREEN */
+
+.welcome-screen {
+    max-width: 700px;
+    margin: 60px auto 30px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    border: 2px solid var(--gold);
+    background: var(--sidebar);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    box-shadow: 0 0 25px #556B2F55;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--army-green);
+    margin-bottom: 15px;
+}
+
+.welcome-screen h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+}
+
+.welcome-screen h1 span {
+    color: var(--gold);
+}
+
+.welcome-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0 35px;
+}
+
+/* 10. SUGGESTION CARDS */
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.suggestion-card {
+    padding: 18px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.suggestion-card span {
+    display: block;
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.suggestion-card:hover {
+    border-color: var(--gold);
+    background: #303C27;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   11. TWO-SIDED CHAT MESSAGE LAYOUT
+========================================= */
+
+/* Chat message container */
+
+#messagesContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 10px 0 25px;
+}
+
+/* Individual message row */
+
+#messagesContainer .message-row {
+    display: flex;
+    width: 100%;
+    animation: messageAppear 0.25s ease;
+}
+
+/* HUMAN MESSAGE - RIGHT */
+
+#messagesContainer .message-row.user {
+    justify-content: flex-end;
+}
+
+/* AI MESSAGE - LEFT */
+
+#messagesContainer .message-row.ai,
+#messagesContainer .message-row.bot {
+    justify-content: flex-start;
+}
+
+/* RECTANGULAR MESSAGE BOX */
+
+#messagesContainer .message-bubble {
+    display: block;
+    width: fit-content;
+    min-width: 180px;
+    max-width: 75%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    box-sizing: border-box;
+}
+
+/* HUMAN BUBBLE */
+
+#messagesContainer .message-row.user .message-bubble {
+    background: #526B32;
+    color: #FFFFFF;
+    border: 1px solid #71864B;
+    border-bottom-right-radius: 3px;
+}
+
+/* AI BUBBLE */
+
+#messagesContainer .message-row.ai .message-bubble,
+#messagesContainer .message-row.bot .message-bubble {
+    background: #252F20;
+    color: #E8E6D8;
+    border: 1px solid #536347;
+    border-bottom-left-radius: 3px;
+}
+
+/* SENDER NAME */
+
+#messagesContainer .sender-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 9px;
+}
+
+#messagesContainer .user .sender-name {
+    color: #E5EBCF;
+    text-align: right;
+}
+
+/* MESSAGE TEXT */
+
+#messagesContainer .message-text {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#messagesContainer .message-text p {
+    margin: 7px 0;
+}
+
+#messagesContainer .message-text h2,
+#messagesContainer .message-text h3 {
+    color: #D6B85A;
+    margin: 14px 0 8px;
+}
+
+#messagesContainer .message-text ul,
+#messagesContainer .message-text ol {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+#messagesContainer .message-text li {
+    margin-bottom: 7px;
+}
+
+#messagesContainer .message-text strong {
+    color: #E3C66D;
+}
+
+#messagesContainer .message-text code {
+    background: #151B12;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* MESSAGE ANIMATION */
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 12. TYPING INDICATOR */
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.typing-indicator span {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: soldierTyping 1s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.typing-indicator small {
+    margin-left: 8px;
+    color: var(--muted);
+}
+
+@keyframes soldierTyping {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* 13. MESSAGE INPUT SECTION */
+
+.input-section {
+    flex-shrink: 0;
+    padding: 20px 35px;
+    background: var(--background);
+    border-top: 1px solid var(--border);
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 950px;
+    margin: auto;
+    padding: 12px 15px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.input-box:focus-within {
+    border-color: var(--gold);
+}
+
+.input-box textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    resize: none;
+    max-height: 120px;
+}
+
+.input-box textarea::placeholder {
+    color: var(--muted);
+}
+
+.send-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--olive);
+    color: white;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: var(--army-green);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 15px 10px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .chat-area {
+        padding: 20px 15px;
+    }
+
+    .welcome-screen {
+        margin-top: 40px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 30px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .input-section {
+        padding: 15px;
+    }
+
+    #messagesContainer .message-bubble {
+        max-width: 85%;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+    }
+
+    .logo-section {
+        justify-content: center;
+    }
+
+    .logo-section div:last-child,
+    .new-chat-btn,
+    .sidebar-menu,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .top-status {
+        font-size: 9px;
+    }
+
+    .topbar h3 {
+        font-size: 16px;
+    }
+
+    #messagesContainer .message-bubble {
+        max-width: 90%;
+        min-width: 120px;
+        padding: 12px 15px;
+    }
+
+    #messagesContainer .message-text {
+        font-size: 14px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 26px;
+    }
+}

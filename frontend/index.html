@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOLDIER AI | Military Assistant</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo-section">
+                <div class="logo">S</div>
+
+                <div>
+                    <h2>SOLDIER AI</h2>
+                    <p>MILITARY ASSISTANT</p>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                + NEW MISSION
+            </button>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">COMMAND MENU</p>
+
+                <div class="menu-item active">
+                    <span>◈</span> AI Assistant
+                </div>
+
+                <div class="menu-item">
+                    <span>▣</span> Chat History
+                </div>
+
+                <div class="menu-item">
+                    <span>⚙</span> Settings
+                </div>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <p>VERSION 1.0.0</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CHAT SECTION -->
+        <main class="main-content">
+
+            <!-- TOP NAVIGATION -->
+            <header class="topbar">
+
+                <div>
+                    <h3>COMMAND CENTER</h3>
+                    <p>AI INTELLIGENCE SYSTEM</p>
+                </div>
+
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    READY FOR COMMAND
+                </div>
+
+            </header>
+
+
+            <!-- CHAT AREA -->
+            <section class="chat-area" id="chatArea">
+
+                <!-- WELCOME SCREEN -->
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        S
+                    </div>
+
+                    <p class="welcome-label">
+                        INTELLIGENCE SYSTEM ACTIVATED
+                    </p>
+
+                    <h1>
+                        WELCOME, <span>SOLDIER.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Your AI assistant is ready.
+                        Ask your questions and receive intelligent responses.
+                    </p>
+
+
+                    <!-- SUGGESTED QUESTIONS -->
+                    <div class="suggestions">
+
+                        <button class="suggestion-card">
+                            <span>01</span>
+                            Explain Artificial Intelligence
+                        </button>
+
+                        <button class="suggestion-card">
+                            <span>02</span>
+                            Help me learn programming
+                        </button>
+
+                        <button class="suggestion-card">
+                            <span>03</span>
+                            Explain cybersecurity
+                        </button>
+
+                        <button class="suggestion-card">
+                            <span>04</span>
+                            Tell me something interesting
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES WILL APPEAR HERE -->
+                <div class="messages-container" id="messagesContainer">
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGE INPUT AREA -->
+            <footer class="input-section">
+
+                <div class="input-box">
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Enter your command, soldier..."
+                        rows="1">
+                    </textarea>
+
+                    <button id="sendBtn" class="send-btn">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p class="input-note">
+                    SOLDIER AI can make mistakes. Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
